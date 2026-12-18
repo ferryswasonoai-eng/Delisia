@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Monitoring BOD Reso · Delisia</title>
+<title>Monitoring Board Reso · Delisia</title>
 <link rel="stylesheet" href="/nav.css">
 <style>
   :root{
@@ -613,18 +613,7 @@
   .pager .pages span.cur{background:var(--red); color:#fff; font-weight:700;}
 </style></head>
 <body>
-<header class="topbar solid">
-  <a class="brand" href="/">Delisia</a>
-  <nav aria-label="Menu utama"><ul>
-    <li><a href="#">Home</a></li>
-    <li><a href="#">Access Management</a></li>
-    <li><a href="#">Master Data</a></li>
-    <li class="has-sub"><a href="#" aria-haspopup="true">Meeting &amp; Monitoring</a>
-      <ul class="sub"><li><a href="/meeting-monitoring/review/">Review</a></li><li><a href="/meeting-monitoring/monitoring/" aria-current="page">Monitoring</a></li></ul></li>
-    <li><a href="#">Activity</a></li>
-    <li><a href="#">Expense</a></li>
-  </ul></nav>
-</header>
+<header class="topbar" data-topbar></header>
 <div class="app"><div class="main">
     <div class="content">
       <div class="breadcrumb">Home &nbsp;›&nbsp; BOD Meeting &nbsp;›&nbsp; <b>BOD Resolution</b></div>
@@ -826,6 +815,7 @@
     <div class="backlog-log-scroll" id="backlogLogHistoryList"></div>
   </div>
 </div>
+<script src="/nav.js"></script>
 <script>
 // DATA ILUSTRASI (bukan data BOD sebenarnya). Ganti dengan data dari Supabase.
 const backlogData = [
