@@ -47,7 +47,7 @@
   }
   *{box-sizing:border-box;}
   body{margin:0; background:#F5F6F9; color:var(--text); font-size:14px;}
-  input, select, textarea, button{font-family:'Poppins', inherit;}
+  input, select, textarea, button{}
   input[type="date"]::-webkit-datetime-edit,
   input[type="date"]::-webkit-datetime-edit-fields-wrapper,
   input[type="date"]::-webkit-datetime-edit-text,
@@ -611,7 +611,8 @@
   .pager .pages{display:flex; gap:4px;}
   .pager .pages span{width:26px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:6px;}
   .pager .pages span.cur{background:var(--red); color:#fff; font-weight:700;}
-</style></head>
+</style>
+<link rel="stylesheet" href="/ui.css"></head>
 <body>
 <header class="topbar" data-topbar></header>
 <div class="app"><div class="main">

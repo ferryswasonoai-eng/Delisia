@@ -1,16 +1,13 @@
 :root{--red:#ec0022;--red-dark:#c4001c;--bg:#000;--ink:#fff;--muted:#b8b8c0}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
-body{background:var(--bg);color:var(--ink);font-family:"Poppins","Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-weight:600}
+body{background:var(--bg);color:var(--ink);font-family:"Poppins","Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-weight:500}
 .topbar.over{position:absolute;inset:0 0 auto 0;background:linear-gradient(#000c,#0000)}
 .hero{min-height:100vh;display:flex;align-items:center;padding:120px 6vw 48px;background:#000 url(/assets/hero-login.webp) right center/cover no-repeat}
 .card{width:min(100%,400px);padding:32px;border-radius:20px;background:#0b0b0fcc;border:1px solid #ffffff26;backdrop-filter:blur(10px)}
 h1{margin:0 0 20px;font-size:28px;font-weight:800}
 label{display:block;margin:14px 0 6px;font-size:14px;color:var(--muted)}
-input{width:100%;padding:13px 16px;border-radius:12px;border:1px solid #ffffff40;background:#00000080;color:var(--ink);font:inherit;font-weight:500}
-input:focus{outline:2px solid var(--red);outline-offset:1px}
-button{width:100%;margin-top:22px;padding:13px;border:0;border-radius:999px;background:var(--red);color:#fff;font:inherit;font-weight:800;cursor:pointer}
-button:hover{background:var(--red-dark)}
-button:disabled{opacity:.6;cursor:wait}
 #msg{min-height:0;margin:12px 0 0;font-size:13px;color:#ff8a98;font-weight:500}
 @media(max-width:860px){.hero{align-items:flex-end;padding:150px 5vw 32px;background-size:auto 62vh;background-position:72% 90px}.card{width:100%;padding:24px;background:#0b0b0fe6}}
+
+button:disabled{opacity:.6;cursor:wait}

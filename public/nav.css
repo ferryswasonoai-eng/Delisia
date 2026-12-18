@@ -1,15 +1,22 @@
+@font-face{font-family:"Poppins";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/poppins-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Poppins";font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/poppins-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Poppins";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/poppins-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Poppins";font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/poppins-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Poppins";font-style:normal;font-weight:800;font-display:swap;src:url(/fonts/poppins-latin-800-normal.woff2) format("woff2")}
 .topbar{position:relative;z-index:50;display:flex;align-items:center;gap:36px;padding:18px 6vw;background:#000;color:#fff;font-family:"Poppins","Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-weight:600}
 .topbar.over{position:absolute;inset:0 0 auto 0;background:linear-gradient(#000c,#0000)}
 .topbar .brand{color:#fff;text-decoration:none;font-size:28px;font-weight:800;letter-spacing:-.5px}
 .topbar .brand::after{content:"";display:inline-block;width:8px;height:8px;margin-left:4px;border-radius:50%;background:#ec0022}
 .topbar nav>ul{display:flex;flex-wrap:wrap;gap:6px 26px;margin:0;padding:0;list-style:none}
 .topbar nav>ul>li>a,.topbar nav>ul>li>button{all:unset;box-sizing:border-box;cursor:pointer;color:#fff;font-size:15px;font-weight:700;padding:6px 0;border-bottom:2px solid transparent;display:inline-flex;align-items:center;gap:6px}
-.topbar nav>ul>li>a:hover,.topbar nav>ul>li>button:hover,.topbar nav>ul>li>a:focus-visible,.topbar nav>ul>li>button:focus-visible,.topbar nav a[aria-current],.topbar .has-mega.current>button,.topbar .has-mega.open>button{border-color:#ec0022}
+.topbar nav>ul>li>a:hover,.topbar nav>ul>li>button:hover,.topbar nav>ul>li>a:focus-visible,.topbar nav>ul>li>button:focus-visible,.topbar .has-mega.open>button{color:#ec0022}
+.topbar nav>ul>li>a[aria-current],.topbar .has-mega.current>button{border-color:#ec0022}
+.topbar nav>ul>li>button:hover .chev,.topbar nav>ul>li>button:focus-visible .chev,.topbar .has-mega.open .chev{border-color:#ec0022}
 .chev{width:7px;height:7px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px);transition:transform .15s}
 .has-mega.open .chev{transform:rotate(-135deg) translateY(-2px)}
-.mega{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;color:#20232b;box-shadow:0 18px 30px #0005;border-top:1px solid #eee}
+.mega{display:none;position:absolute;left:0;right:0;top:100%;background:#fff !important;color:#20232b;box-shadow:0 18px 30px #0005;border-top:1px solid #eee}
 .has-mega.open .mega{display:block}
-@media(hover:hover) and (min-width:861px){.has-mega:hover .mega{display:block}.has-mega:hover>button{border-color:#ec0022}}
+@media(hover:hover) and (min-width:861px){.has-mega:hover .mega{display:block}.has-mega:hover>button{color:#ec0022}.has-mega:hover .chev{border-color:#ec0022}}
 .mega-in{display:flex;gap:0;padding:28px 6vw 34px;max-width:1400px;margin:0 auto}
 .mega-col{list-style:none;margin:0;padding:0 36px 0 0;min-width:240px;border-right:1px solid #e6e6ea;margin-right:36px;display:flex;flex-direction:column;gap:22px}
 .mega-col a{display:block;text-decoration:none;color:#20232b}
