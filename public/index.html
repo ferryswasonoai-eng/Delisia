@@ -4,17 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Masuk · Delisia</title>
+<link rel="stylesheet" href="/nav.css">
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-<header class="topbar">
+<header class="topbar over">
   <a class="brand" href="/">Delisia</a>
   <nav aria-label="Menu utama">
     <ul>
       <li><a href="#">Home</a></li>
       <li><a href="#">Access Management</a></li>
       <li><a href="#">Master Data</a></li>
-      <li><a href="#">Meeting &amp; Monitoring</a></li>
+      <li class="has-sub"><a href="#" aria-haspopup="true">Meeting &amp; Monitoring</a>
+        <ul class="sub"><li><a href="/meeting-monitoring/review/">Review</a></li><li><a href="/meeting-monitoring/monitoring/">Monitoring</a></li></ul></li>
       <li><a href="#">Activity</a></li>
       <li><a href="#">Expense</a></li>
     </ul>
