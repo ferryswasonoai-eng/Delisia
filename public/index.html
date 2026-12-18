@@ -4,22 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Masuk · Delisia</title>
+<link rel="stylesheet" href="/nav.css">
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-<header class="topbar">
-  <a class="brand" href="/">Delisia</a>
-  <nav aria-label="Menu utama">
-    <ul>
-      <li><a href="#">Home</a></li>
-      <li><a href="#">Access Management</a></li>
-      <li><a href="#">Master Data</a></li>
-      <li><a href="#">Meeting &amp; Monitoring</a></li>
-      <li><a href="#">Activity</a></li>
-      <li><a href="#">Expense</a></li>
-    </ul>
-  </nav>
-</header>
+<header class="topbar over" data-topbar></header>
 
 <main class="hero">
   <form id="login" class="card" novalidate>
@@ -32,6 +21,7 @@
     <button type="submit">Masuk</button>
   </form>
 </main>
+<script src="/nav.js"></script>
 <script src="/config.js"></script>
 <script src="/login.js"></script>
 </body>
