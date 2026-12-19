@@ -1,0 +1,20 @@
+/* Tata letak halaman landing (memakai nav.css dan ui.css). */
+body{margin:0;background:#f5f6f9;color:#20232b;font-family:"Poppins","Segoe UI",system-ui,sans-serif}
+.page{max-width:1200px;margin:0 auto;padding:26px 6vw 64px}
+.crumb{font-size:12.5px;color:#6b7080;margin:0 0 6px}
+.crumb a{color:inherit;text-decoration:none}.crumb a:hover{color:#ec0022}
+.page h1{margin:0 0 6px;font-size:26px;font-weight:700}
+.lead{margin:0 0 26px;color:#6b7080;font-size:14px;max-width:62ch}
+.sec{margin:28px 0 12px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:10px}
+.tag{font-size:11px;font-weight:600;color:#b4141b;background:#fdedee;border-radius:999px;padding:3px 10px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.tile{background:#fff;border:1px solid #efeff2;border-radius:14px;padding:18px 20px}
+.tile span{display:block;font-size:12.5px;color:#6b7080}
+.tile b{display:block;font-size:28px;font-weight:700;margin-top:4px}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.lcard{position:relative;display:block;text-decoration:none;color:#20232b;background:#fff;border:1px solid #efeff2;border-radius:14px;padding:20px 44px 20px 20px}
+.lcard b{display:block;font-size:16px;font-weight:700}
+.lcard span{display:block;font-size:13px;color:#6b7080;margin-top:3px}
+.lcard i{position:absolute;right:18px;top:18px;font-style:normal;color:#ec0022}
+.lcard:hover,.lcard:focus-visible{border-color:#ec0022;outline:none}
+.empty{background:#fff;border:1px dashed #cfd2d8;border-radius:14px;padding:28px;text-align:center;color:#6b7080;font-size:13.5px}
