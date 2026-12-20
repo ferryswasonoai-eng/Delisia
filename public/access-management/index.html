@@ -2,9 +2,39 @@
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Access Management · Delisia</title>
 <link rel="stylesheet" href="/nav.css">
-<style>body{margin:0;background:#f5f6f9;font-family:"Poppins","Segoe UI",system-ui,sans-serif;color:#20232b}main{padding:32px 6vw}h1{font-size:24px;margin:0 0 8px}p{color:#6b7080}</style></head>
+<link rel="stylesheet" href="/ui.css">
+<link rel="stylesheet" href="/page.css"></head>
 <body>
 <header class="topbar" data-topbar></header>
-<main><h1>Access Management</h1><p>Halaman ini belum dirancang.</p></main>
+<main class="page">
+<p class="crumb"><a href="/">Home</a> › Access Management</p>
+<h1>Access Management</h1>
+<p class="lead">Atur peran pengguna. Akun baru dibuat di Supabase Auth; baris profil dan peran diatur di sini oleh admin.</p>
+<div id="notice" class="notice" hidden></div>
+<div id="app" hidden>
+  <h2 class="sec">Peran <span class="tag">Hak akses</span></h2>
+  <div class="tbl-wrap" style="margin-bottom:22px"><table class="tbl"><thead><tr><th>Peran</th><th>Master Data &amp; resolusi</th><th>Access Management</th></tr></thead><tbody>
+    <tr><td><span class="pill red">admin</span></td><td>Lihat dan ubah</td><td>Lihat dan ubah semua profil</td></tr>
+    <tr><td><span class="pill amber">corsec</span></td><td>Lihat dan ubah</td><td>Hanya profil sendiri</td></tr>
+    <tr><td><span class="pill">viewer</span></td><td>Lihat saja</td><td>Hanya profil sendiri</td></tr>
+  </tbody></table></div>
+  <form id="form" class="panel" novalidate hidden>
+    <h3>Ubah pengguna</h3>
+    <div class="form-row">
+      <div class="field"><label for="full_name">Nama lengkap</label><input id="full_name" required maxlength="120"></div>
+      <div class="field"><label for="unit">Unit</label><input id="unit" maxlength="120"></div>
+      <div class="field"><label for="role">Peran</label><select id="role"><option value="admin">admin</option><option value="corsec">corsec</option><option value="viewer">viewer</option></select></div>
+      <div class="row-actions"><button class="btn btn-primary" type="submit" id="save">Simpan</button><button class="btn btn-ghost" type="button" id="cancel">Batal</button></div>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+  </form>
+  <h2 class="sec">Pengguna</h2>
+  <div class="toolbar"><div class="field"><label for="q">Cari</label><input id="q" type="search" placeholder="Nama atau unit"></div></div>
+  <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Nama</th><th>Unit</th><th>Peran</th><th>Dibuat</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+</div>
+</main>
 <script src="/nav.js"></script>
+<script src="/config.js"></script>
+<script src="/api.js"></script>
+<script src="/access-management/access.js"></script>
 </body></html>

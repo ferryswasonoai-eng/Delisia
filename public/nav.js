@@ -4,11 +4,14 @@
     { label: "Home", href: "/" },
     { label: "Access Management", href: "/access-management/" },
     { label: "Master Data", id: "master-data", cardTitle: "Akses cepat", items: [
+      { t: "Landing Page", d: "Ringkasan data induk", href: "/master-data/" },
+      { t: "Unit & PIC", d: "Kelola daftar unit penugasan", href: "/master-data/units/" },
       { t: "Check Review", d: "Periksa hasil review data induk", href: "/master-data/check-review/" } ] },
     { label: "Meeting & Monitoring", id: "meeting-monitoring", cardTitle: "Akses cepat", items: [
       { t: "Landing Page", d: "Ringkasan rapat dan pemantauan", href: "/meeting-monitoring/" },
       { t: "Monitoring Board Reso", d: "Pantau progres resolusi BOD", href: "/meeting-monitoring/monitoring-board-reso/" } ] },
     { label: "Activity", id: "activity", cardTitle: "Akses cepat", items: [
+      { t: "Landing Page", d: "Ringkasan kegiatan", href: "/activity/" },
       { t: "Event Agenda", d: "Agenda kegiatan berjalan", href: "/activity/event-agenda/" },
       { t: "Yearly Event", d: "Kalender kegiatan tahunan", href: "/activity/yearly-event/" } ] },
     { label: "Expense", id: "expense", cardTitle: "Akses cepat", items: [

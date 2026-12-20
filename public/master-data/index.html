@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Master Data · Delisia</title>
+<link rel="stylesheet" href="/nav.css">
+<link rel="stylesheet" href="/ui.css">
+<link rel="stylesheet" href="/page.css"></head>
+<body>
+<header class="topbar" data-topbar></header>
+<main class="page">
+<p class="crumb"><a href="/">Home</a> › Master Data</p>
+<h1>Master Data</h1>
+<p class="lead">Data induk yang dipakai di seluruh modul, seperti daftar unit dan PIC.</p>
+<div id="notice" class="notice info" hidden></div>
+<h2 class="sec">Ringkasan <span class="tag">Data dari Supabase</span></h2>
+<div class="tiles">
+  <div class="tile"><span>Unit aktif</span><b id="t-active">–</b></div>
+  <div class="tile"><span>Unit nonaktif</span><b id="t-inactive">–</b></div>
+</div>
+<h2 class="sec">Halaman</h2>
+<div class="links">
+  <a class="lcard" href="/master-data/units/"><b>Unit &amp; PIC</b><span>Kelola daftar unit untuk penugasan resolusi</span><i aria-hidden="true">↗</i></a>
+  <a class="lcard" href="/master-data/check-review/"><b>Check Review</b><span>Periksa hasil review data induk</span><i aria-hidden="true">↗</i></a>
+</div>
+</main>
+<script src="/nav.js"></script>
+<script src="/config.js"></script>
+<script src="/api.js"></script>
+<script>
+(async () => {
+  const n = document.getElementById("notice");
+  try {
+    const rows = await DelisiaAPI.rest("units?select=is_active");
+    document.getElementById("t-active").textContent = rows.filter((r) => r.is_active).length;
+    document.getElementById("t-inactive").textContent = rows.filter((r) => !r.is_active).length;
+  } catch (e) {
+    n.hidden = false;
+    n.innerHTML = e.code === "NO_SESSION" ? 'Angka ringkasan tampil setelah <a href="/">masuk</a>.' : DelisiaAPI.esc(e.message);
+  }
+})();
+</script>
+</body></html>
