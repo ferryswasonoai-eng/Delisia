@@ -17,7 +17,7 @@
       if (!r.ok) { msg.textContent = "Email atau kata sandi salah."; return; }
       const s = await r.json();
       sessionStorage.setItem("delisia.session", JSON.stringify(s));
-      msg.textContent = "Berhasil masuk.";
+      msg.textContent = "Berhasil masuk."; location.href = "/home/";
     } catch { msg.textContent = "Tidak dapat terhubung ke server."; }
     finally { btn.disabled = false; }
   });

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home · Delisia</title>
+<link rel="stylesheet" href="/nav.css">
+<link rel="stylesheet" href="/ui.css">
+<link rel="stylesheet" href="/page.css"></head>
+<body>
+<header class="topbar" data-topbar></header>
+<main class="page">
+<p class="crumb">Home</p>
+<h1 id="hello">Selamat datang</h1>
+<p class="lead">Pilih modul untuk mulai bekerja.</p>
+<div id="notice" class="notice info" hidden></div>
+<h2 class="sec">Modul</h2>
+<div class="links">
+  <a class="lcard" href="/access-management/"><b>Access Management</b><span>Atur peran pengguna</span><i aria-hidden="true">↗</i></a>
+  <a class="lcard" href="/master-data/"><b>Master Data</b><span>Data induk unit dan PIC</span><i aria-hidden="true">↗</i></a>
+  <a class="lcard" href="/meeting-monitoring/"><b>Meeting &amp; Monitoring</b><span>Rapat BOD dan pemantauan resolusi</span><i aria-hidden="true">↗</i></a>
+  <a class="lcard" href="/activity/"><b>Activity</b><span>Agenda dan kalender kegiatan</span><i aria-hidden="true">↗</i></a>
+  <a class="lcard" href="/expense/"><b>Expense</b><span>Ringkasan dan catatan biaya</span><i aria-hidden="true">↗</i></a>
+  <a class="lcard" href="/survey/"><b>Survey</b><span>Ringkasan survei</span><i aria-hidden="true">↗</i></a>
+  <a class="lcard" href="/repository/"><b>Repository</b><span>Dokumen dan arsip</span><i aria-hidden="true">↗</i></a>
+  <a class="lcard" href="/ai-agent/"><b>AI Agent</b><span>Asisten AI Corporate Secretariat</span><i aria-hidden="true">↗</i></a>
+</div>
+</main>
+<script src="/nav.js"></script>
+<script src="/config.js"></script>
+<script src="/api.js"></script>
+<script>
+(async () => {
+  try {
+    const p = await DelisiaAPI.me();
+    if (p) document.getElementById("hello").textContent = "Selamat datang, " + p.full_name;
+  } catch (e) {
+    if (e.code === "NO_SESSION") { const n = document.getElementById("notice"); n.hidden = false; n.innerHTML = 'Anda belum masuk. <a href="/">Masuk</a> untuk membuka data.'; }
+  }
+})();
+</script>
+</body></html>

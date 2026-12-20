@@ -1,7 +1,7 @@
 // Satu sumber struktur menu untuk semua halaman. Ubah di sini saja.
 (() => {
   const MENU = [
-    { label: "Home", href: "/" },
+    { label: "Home", href: "/home/" },
     { label: "Access Management", href: "/access-management/" },
     { label: "Master Data", id: "master-data", cardTitle: "Akses cepat", items: [
       { t: "Landing Page", d: "Ringkasan data induk", href: "/master-data/" },
