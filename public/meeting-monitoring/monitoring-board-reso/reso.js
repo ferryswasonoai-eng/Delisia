@@ -9,12 +9,14 @@
   const DEMO_UNITS = ["Direktorat Contoh A", "Direktorat Contoh B", "Direktorat Contoh C", "Tim Contoh"].map((name, i) => ({ id: i + 1, name }));
   const A = (n, r) => ({ unit_id: n, name: DEMO_UNITS[n - 1].name, raci: r });
   const demoRow = (id, doc, cat, agenda, discussion, decision, due, progress, assignees) => ({ id, meeting_date: "2026-05-06", doc_number: doc, category: cat, agenda, discussion, decision, due_date: due, progress, next_action: "", note: "", priority: "Normal", assign_message: "", assignees });
+  const AG1 = "BoD's Agenda & Activities Update", AG2 = "BOC Meeting Material Update";
   const DEMO = [
-    demoRow("d1", "ILUSTRASI-001", "General", "[Ilustrasi] Agenda contoh satu", "[Ilustrasi] Ringkasan pembahasan contoh untuk agenda pertama.", "Keputusan contoh 1.1", null, 0, []),
-    demoRow("d2", "ILUSTRASI-001", "General", "[Ilustrasi] Agenda contoh satu", "[Ilustrasi] Ringkasan pembahasan contoh untuk agenda pertama.", "Keputusan contoh 1.2", "2026-07-05", 10, [A(1, "R")]),
-    demoRow("d3", "ILUSTRASI-001", "General", "[Ilustrasi] Agenda contoh dua", "[Ilustrasi] Pembahasan contoh agenda kedua.", "Keputusan contoh 2.1", "2026-08-01", 60, [A(2, "R"), A(4, "C")]),
-    demoRow("d4", "ILUSTRASI-002", "Prime", "[Ilustrasi] Agenda contoh tiga", "", "Keputusan contoh 3.1", "2026-06-15", 100, [A(3, "R"), A(1, "A")]),
+    demoRow("d1", "ILUSTRASI-001", "General", AG1, "Discussion 01", "[Ilustrasi] Keputusan contoh 1.1", "2026-07-05", 40, [A(1, "R")]),
+    demoRow("d2", "ILUSTRASI-001", "General", AG1, "Discussion 02", "[Ilustrasi] Keputusan contoh 1.2", null, 0, []),
+    demoRow("d3", "ILUSTRASI-002", "General", AG2, "Discussion 01", "[Ilustrasi] Keputusan contoh 2.1", "2026-08-01", 100, [A(2, "R"), A(4, "C")]),
+    demoRow("d4", "ILUSTRASI-002", "General", AG2, "Discussion 02", "[Ilustrasi] Keputusan contoh 2.2", "2026-06-15", 60, [A(3, "R"), A(1, "A")]),
   ];
+
 
   const status = (p) => (p >= 100 ? "100" : p > 0 ? "progress" : "0");
   const fmt = (d) => (d ? esc(d) : "To be announced");
@@ -22,15 +24,13 @@
   const sortAs = (l) => [...l].sort((a, b) => ORDER.indexOf(a.raci) - ORDER.indexOf(b.raci));
   const notice = (html, err) => { const n = $("notice"); n.hidden = !html; n.className = "notice" + (err ? " err" : ""); n.innerHTML = html || ""; };
 
-  /* Satu baris per agenda: resolusi dikelompokkan menurut tanggal rapat, nomor dokumen, dan agenda. */
+  /* Blok per agenda (tanggal rapat, nomor dokumen, agenda); satu baris per discussion. */
   function group(list) {
     const m = new Map();
     list.forEach((r) => {
       const k = [r.meeting_date, r.doc_number, r.agenda].join("|");
-      if (!m.has(k)) m.set(k, { key: k, date: r.meeting_date, doc: r.doc_number, cat: r.category, agenda: r.agenda, discussions: [], items: [] });
-      const g = m.get(k);
-      if (r.discussion && !g.discussions.includes(r.discussion)) g.discussions.push(r.discussion);
-      g.items.push(r);
+      if (!m.has(k)) m.set(k, { key: k, date: r.meeting_date, doc: r.doc_number, cat: r.category, agenda: r.agenda, items: [] });
+      m.get(k).items.push(r);
     });
     return [...m.values()];
   }
@@ -49,31 +49,28 @@
   const picHtml = (r) => `<div class="pic">
     <button class="b-sec" type="button" data-act="assign" data-id="${esc(r.id)}"${canWrite ? "" : " disabled"}>Assign To</button>
     ${r.assignees.length ? `<div class="pic-l">${sortAs(r.assignees).map((a) => `<div class="pic-i"><span class="av" aria-hidden="true">${initials(a.name)}</span>${esc(a.name)}<span class="raci ${a.raci}">${a.raci} · ${RACI[a.raci]}</span></div>`).join("")}</div>` : '<span class="dim">—</span>'}</div>`;
-  const progHtml = (p) => `<div class="prog ${p >= 100 ? "done" : p > 0 ? "on" : ""}"><div class="bar" role="progressbar" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100" aria-label="Progress ${p}%"><i style="width:${p}%"></i></div><span class="mono">${p}%</span></div>`;
+  const progHtml = (r) => { const p = r.progress; return `<div class="prog-c"><div class="prog ${p >= 100 ? "done" : p > 0 ? "on" : ""}"><div class="bar" role="progressbar" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100" aria-label="Progress ${p}%"><i style="width:${p}%"></i></div><span class="mono">${p}%</span></div>
+    <span class="mono due${r.due_date ? "" : " dim"}">Due: ${fmt(r.due_date)}</span>
+    <button class="b-sec" type="button" data-act="update" data-id="${esc(r.id)}"${canWrite ? "" : " disabled"}>Update</button></div>`; };
 
   function draw() {
-    const list = filtered(), gs = group(list);
+    const list = filtered(), gs = group(list), box = $("blocks");
     $("count").textContent = `${rows.filter((r) => r.progress < 100).length} Active Resolutions`;
-    document.querySelectorAll("tbody.ag").forEach((t) => t.remove());
-    $("empty").hidden = gs.length > 0;
-    if (!gs.length) $("empty").innerHTML = `<tr class="empty-row"><td colspan="7">${rows.length ? "Tidak ada resolusi yang cocok dengan filter." : "Belum ada resolusi."}</td></tr>`;
-    const table = $("empty").parentElement;
-    gs.forEach((g) => {
-      const n = g.items.length, tb = document.createElement("tbody");
-      tb.className = "ag";
-      tb.innerHTML = g.items.map((r, i) => `<tr class="dec" data-id="${esc(r.id)}">
-        ${i ? "" : `<td class="ag-cell" rowspan="${n}"><span class="cat${g.cat === "Prime" ? " prime" : ""}">${esc(g.cat)}</span></td>
-        <td class="ag-cell" rowspan="${n}"><div class="ag-box"><span class="mono">${esc(g.date)} · No. ${esc(g.doc)}</span><h2 class="ag-title">${esc(g.agenda)}</h2>
-        ${g.discussions.length ? g.discussions.map((t) => `<p class="ag-disc">${esc(t)}</p>`).join("") : '<p class="ag-disc empty">Belum ada pembahasan.</p>'}</div></td>`}
-        <td><div class="dec-txt">${n > 1 ? `<span class="dec-no">${i + 1}.</span>` : ""}${r.decision ? esc(r.decision) : '<span class="dim">—</span>'}</div></td>
-        <td class="due ${r.due_date ? "mono" : "dim"}">${fmt(r.due_date)}</td>
-        <td>${picHtml(r)}</td>
-        <td>${progHtml(r.progress)}</td>
-        <td class="r"><div class="acts"><button class="b-sec" type="button" data-act="update" data-id="${esc(r.id)}"${canWrite ? "" : " disabled"}>Update</button><button class="b-sec" type="button" data-act="log" data-id="${esc(r.id)}">Log History</button></div></td>
-      </tr>`).join("");
-      table.appendChild(tb);
-    });
-    $("foot").textContent = `${gs.length} agenda · ${list.length} keputusan`;
+    if (!gs.length) box.innerHTML = `<p class="empty-row">${rows.length ? "Tidak ada resolusi yang cocok dengan filter." : "Belum ada resolusi."}</p>`;
+    else box.innerHTML = gs.map((g) => `<section class="agb" aria-label="Agenda ${esc(g.agenda)}">
+      <div class="agb-h"><b class="agb-no">Number</b><span class="mono">${esc(g.date)} · No. ${esc(g.doc)}</span><span class="cat${g.cat === "Prime" ? " prime" : ""}">${esc(g.cat)}</span></div>
+      <h2 class="ag-title">Agenda : ${esc(g.agenda)}</h2>
+      <div class="tw"><table>
+        <thead><tr><th scope="col" class="n">Number</th><th scope="col">Discussion</th><th scope="col">Decision</th><th scope="col">Progress</th><th scope="col">Assign to</th><th scope="col">History</th></tr></thead>
+        <tbody>${g.items.map((r, i) => `<tr data-id="${esc(r.id)}">
+          <td class="n mono">${i + 1}</td>
+          <td class="disc">${r.discussion ? esc(r.discussion) : '<span class="dim">—</span>'}</td>
+          <td class="dec-txt">${r.decision ? esc(r.decision) : '<span class="dim">—</span>'}</td>
+          <td>${progHtml(r)}</td>
+          <td>${picHtml(r)}</td>
+          <td><button class="b-sec" type="button" data-act="log" data-id="${esc(r.id)}">Log History</button></td>
+        </tr>`).join("")}</tbody></table></div></section>`).join("");
+    $("foot").textContent = `${gs.length} agenda · ${list.length} discussion`;
   }
 
   function fillPics() {

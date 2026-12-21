@@ -1,18 +1,18 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Monitoring Decision BOD Reso · Delisia</title>
+<title>Establish &amp; Monitoring Resolution · Delisia</title>
 <link rel="stylesheet" href="/nav.css">
 <link rel="stylesheet" href="/meeting-monitoring/monitoring-board-reso/reso.css"></head>
 <body>
 <header class="topbar" data-topbar></header>
 <div class="reso"><main class="reso-main">
   <header class="ph">
-    <p class="crumb"><a href="/home/">Home</a> › <a href="/meeting-monitoring/">Meeting &amp; Monitoring</a> › Monitoring Board Reso</p>
+    <p class="crumb"><a href="/home/">Home</a> › <a href="/meeting-monitoring/">Meeting &amp; Monitoring</a> › Establish &amp; Monitoring Resolution</p>
     <div class="ph-top">
-      <h1>Monitoring Decision BOD Reso</h1>
+      <h1>Establish &amp; Monitoring Resolution</h1>
       <span class="chip" role="status" id="count">0 Active Resolutions</span>
     </div>
-    <p>Pantau progres, tenggat, dan penanggung jawab setiap keputusan BOD. Satu baris per agenda; keputusan di bawah agenda yang sama dikelompokkan.</p>
+    <p>Pantau progres, tenggat, dan penanggung jawab setiap keputusan BOD. Dikelompokkan per agenda; satu baris per discussion.</p>
   </header>
   <div id="notice" class="notice" hidden></div>
 
@@ -28,14 +28,7 @@
   </section>
 
   <section aria-label="Tabel resolusi BOD">
-    <div class="tw"><table>
-      <thead><tr>
-        <th scope="col">Category</th><th scope="col">Agenda &amp; Discussion</th><th scope="col">Decision</th>
-        <th scope="col">Due Date</th><th scope="col">PIC</th><th scope="col">Progress</th><th scope="col" class="r">Action</th>
-      </tr></thead>
-      <tbody id="empty"><tr class="empty-row"><td colspan="7">Memuat data…</td></tr></tbody>
-      <!-- tbody per agenda dirender oleh reso.js -->
-    </table></div>
+    <div id="blocks"><p class="empty-row">Memuat data…</p></div>
     <p class="foot" id="foot"></p>
   </section>
 
