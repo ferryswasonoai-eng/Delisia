@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposed Meeting · Delisia</title>
+<link rel="stylesheet" href="/nav.css">
+<link rel="stylesheet" href="/meeting-monitoring/monitoring-board-reso/reso.css">
+<link rel="stylesheet" href="/meeting-monitoring/proposed-meeting/pm.css"></head>
+<body>
+<header class="topbar" data-topbar></header>
+<div class="reso"><main class="reso-main">
+  <header class="ph">
+    <p class="crumb"><a href="/home/">Home</a> › <a href="/meeting-monitoring/">Meeting &amp; Monitoring</a> › Proposed Meeting</p>
+    <h1>Propose Meeting Agenda</h1>
+  </header>
+  <div id="notice" class="notice" hidden></div>
+
+  <div class="tabs" role="tablist" aria-label="Proposed Meeting">
+    <button class="tab on" role="tab" id="t-input" aria-selected="true" aria-controls="p-input" type="button">Input</button>
+    <button class="tab" role="tab" id="t-review" aria-selected="false" aria-controls="p-review" tabindex="-1" type="button">Review</button>
+    <button class="tab" role="tab" id="t-output" aria-selected="false" aria-controls="p-output" tabindex="-1" type="button">Output</button>
+    <button class="tab" role="tab" id="t-db" aria-selected="false" aria-controls="p-db" tabindex="-1" type="button">Database Agenda</button>
+  </div>
+
+  <section id="p-input" role="tabpanel" aria-labelledby="t-input">
+    <form id="pm-form" class="pm-grid" novalidate>
+      <label class="fld c4"><span>Agenda Title <i class="req">*</i></span><input id="i-title" maxlength="200" placeholder="Input Agenda Title" required></label>
+      <label class="fld c4"><span>Date <i class="req">*</i></span><input id="i-date" type="date" required></label>
+      <label class="fld c4"><span>Duration <i class="req">*</i></span><input id="i-dur" type="number" min="5" step="5" placeholder="Set duration (minutes), e.g. 60 for 1 hour" required></label>
+      <label class="fld c4"><span>Presenter <i class="req">*</i></span><select id="i-pres" required></select></label>
+      <label class="fld c4"><span>Objective <i class="req">*</i></span><select id="i-obj" required></select></label>
+      <fieldset class="fld c4 chk"><legend>Status <i class="req">*</i></legend>
+        <label><input type="checkbox" name="st" value="Limited" checked><span class="bx"></span>Limited</label>
+        <label><input type="checkbox" name="st" value="Non Limited"><span class="bx"></span>Non Limited</label></fieldset>
+      <label class="fld c6"><span>Participants <i class="req">*</i></span><select id="i-part" required></select></label>
+      <label class="fld c6"><span>VP PIC <i class="req">*</i></span><select id="i-vp" required></select></label>
+      <div class="fld c12"><span>Material <b class="cnt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span id="m-cnt">0 (items)</span></b></span>
+        <div class="drop" id="drop" tabindex="0">
+          <svg class="drop-ic" viewBox="0 0 120 90" aria-hidden="true"><rect x="22" y="14" width="76" height="62" rx="14" fill="#f2f2f2"/><rect x="2" y="22" width="40" height="36" rx="4" transform="rotate(-8 22 40)" fill="#d9d9d9" stroke="#555" stroke-width="2"/><path d="M8 52l12-14 10 10 6-6 8 10z" fill="#9a9a9a"/><path d="M84 16h18v24H84z" fill="#fff" stroke="#555" stroke-width="2" transform="rotate(8 93 28)"/><path d="M42 56a10 10 0 0 1 19-4 8 8 0 0 1 2 16H46a7 7 0 0 1-4-12z" fill="#fff" stroke="#555" stroke-width="2"/><path d="M54 66V56m0 0-4 4m4-4 4 4" stroke="#555" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+          <p>Drag &amp; Drop your files or <button type="button" id="browse" class="lnk">Browse</button></p>
+          <input id="m-file" type="file" multiple hidden>
+          <ul id="m-list" class="m-list"></ul>
+        </div></div>
+      <p class="hint err c12" id="i-err" hidden></p>
+      <button class="submit c12" type="submit">Submit</button>
+    </form>
+  </section>
+
+  <section id="p-review" role="tabpanel" aria-labelledby="t-review" hidden><div class="tw"><table><thead><tr><th class="n">Number</th><th>Agenda Title</th><th>Date</th><th>Duration</th><th>Presenter</th><th>Status</th><th>Material</th></tr></thead><tbody id="b-review"></tbody></table></div></section>
+  <section id="p-output" role="tabpanel" aria-labelledby="t-output" hidden><p class="empty-row">Output (hasil review dan agenda final) sedang disiapkan. Menunggu skema data pada tahap berikutnya.</p></section>
+  <section id="p-db" role="tabpanel" aria-labelledby="t-db" hidden><div class="tw"><table><thead><tr><th class="n">Number</th><th>Agenda Title</th><th>Date</th><th>Duration</th><th>Presenter</th><th>Objective</th><th>Participants</th><th>VP PIC</th><th>Status</th></tr></thead><tbody id="b-db"></tbody></table></div></section>
+</main></div>
+<script src="/config.js"></script>
+<script src="/nav.js"></script>
+<script src="/meeting-monitoring/proposed-meeting/pm.js"></script>
+</body></html>

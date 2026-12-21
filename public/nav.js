@@ -8,8 +8,8 @@
       { t: "Unit & PIC", d: "Kelola daftar unit penugasan", href: "/master-data/units/" },
       { t: "Check Review", d: "Periksa hasil review data induk", href: "/master-data/check-review/" } ] },
     { label: "Meeting & Monitoring", id: "meeting-monitoring", cardTitle: "Akses cepat", items: [
-      { t: "Landing Page", d: "Ringkasan rapat dan pemantauan", href: "/meeting-monitoring/" },
-      { t: "Monitoring Board Reso", d: "Pantau progres resolusi BOD", href: "/meeting-monitoring/monitoring-board-reso/" } ] },
+      { t: "Proposed Meeting", d: "Usulan agenda rapat", href: "/meeting-monitoring/proposed-meeting/" },
+      { t: "Establish & Monitoring Resolution", d: "Tetapkan dan pantau progres resolusi BOD", href: "/meeting-monitoring/monitoring-board-reso/" } ] },
     { label: "Activity", id: "activity", cardTitle: "Akses cepat", items: [
       { t: "Landing Page", d: "Ringkasan kegiatan", href: "/activity/" },
       { t: "Event Agenda", d: "Agenda kegiatan berjalan", href: "/activity/event-agenda/" },
@@ -27,6 +27,7 @@
   ];
   const bar = document.querySelector("[data-topbar]");
   if (!bar) return;
+  const loginMode = bar.dataset.topbar === "login"; // sebelum login: tanpa menu
   const here = location.pathname.replace(/index\.html$/, "");
   const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
   const items = MENU.map((m, i) => {
@@ -43,12 +44,22 @@
         </div></div>
       </div></div></li>`;
   });
-  bar.innerHTML = `<a class="brand" href="/">Delisia</a><nav aria-label="Menu utama"><ul>${items.join("")}</ul></nav>`;
+  const cfg = window.DELISIA_CONFIG || {};
+  const mail = cfg.HELP_EMAIL ? `<a href="mailto:${esc(cfg.HELP_EMAIL)}">Email ${esc(cfg.HELP_EMAIL)}</a>` : "";
+  const url = cfg.HELP_URL ? `<a href="${esc(cfg.HELP_URL)}" target="_blank" rel="noopener">Pusat bantuan</a>` : "";
+  const help = `<div class="help"><button type="button" class="help-btn" aria-expanded="false" aria-controls="help-pop" aria-label="Contact help">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 14v-2a8 8 0 0 1 16 0v2M4 14a1.5 1.5 0 0 0 1.5 1.5h.5v-5H5.5A1.5 1.5 0 0 0 4 12zM20 14a1.5 1.5 0 0 1-1.5 1.5H18v-5h.5A1.5 1.5 0 0 1 20 12zM18 16.5c0 2-2 3-5 3"/><circle cx="12.5" cy="19.5" r="1" fill="currentColor"/></svg>
+      <span class="chev" aria-hidden="true"></span></button>
+    <div class="help-pop" id="help-pop" role="dialog" aria-label="Contact help"><b>Contact help</b><p>Hubungi administrator Delisia untuk bantuan akses atau kendala masuk.</p>${mail}${url}</div></div>`;
+  bar.innerHTML = `<a class="brand" href="/">Delisia</a>${loginMode ? "" : `<nav aria-label="Menu utama"><ul>${items.join("")}</ul></nav>`}${help}`;
+  const hb = bar.querySelector(".help-btn");
+  hb.addEventListener("click", () => { const o = !hb.parentElement.classList.contains("open"); hb.parentElement.classList.toggle("open", o); hb.setAttribute("aria-expanded", String(o)); });
   const closeAll = (except) => bar.querySelectorAll(".has-mega.open").forEach((li) => { if (li !== except) { li.classList.remove("open"); li.querySelector("button").setAttribute("aria-expanded", "false"); } });
   bar.querySelectorAll(".has-mega > button").forEach((b) => b.addEventListener("click", () => {
     const li = b.parentElement, o = !li.classList.contains("open");
     closeAll(li); li.classList.toggle("open", o); b.setAttribute("aria-expanded", String(o));
   }));
-  document.addEventListener("click", (e) => { if (!bar.contains(e.target)) closeAll(); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAll(); });
+  const closeHelp = () => { hb.parentElement.classList.remove("open"); hb.setAttribute("aria-expanded", "false"); };
+  document.addEventListener("click", (e) => { if (!bar.contains(e.target)) { closeAll(); closeHelp(); } });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeAll(); closeHelp(); } });
 })();

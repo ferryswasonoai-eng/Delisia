@@ -1,0 +1,12 @@
+/* Landing setelah login: background hero sama dengan halaman login, megamenu di atasnya. */
+body.home{background:#000 url(/assets/hero-login.webp) right center/cover no-repeat fixed;color:#fff;min-height:100vh}
+.home .topbar.over{background:linear-gradient(#000c,#0000)}
+.home .page{padding-top:130px}
+.home .crumb,.home .lead{color:#d6d6dc}
+.home h1{font-weight:800;font-size:32px}
+.home .sec{color:#fff}
+.home .lcard{background:#0b0b0fb3;border-color:#ffffff26;color:#fff;backdrop-filter:blur(10px)}
+.home .lcard span{color:#c9c9d0}
+.home .lcard:hover,.home .lcard:focus-visible{border-color:#ec0022;background:#0b0b0fe6}
+.home .notice.info{background:#ffffff1f;color:#fff}
+@media(max-width:860px){body.home{background-size:auto 62vh;background-position:72% 90px;background-attachment:scroll}.home .topbar.over{position:relative;background:#000}.home .page{padding-top:26px}}
