@@ -8,8 +8,8 @@
       { t: "Unit & PIC", d: "Kelola daftar unit penugasan", href: "/master-data/units/" },
       { t: "Check Review", d: "Periksa hasil review data induk", href: "/master-data/check-review/" } ] },
     { label: "Meeting & Monitoring", id: "meeting-monitoring", cardTitle: "Akses cepat", items: [
-      { t: "Landing Page", d: "Ringkasan rapat dan pemantauan", href: "/meeting-monitoring/" },
-      { t: "Monitoring Board Reso", d: "Pantau progres resolusi BOD", href: "/meeting-monitoring/monitoring-board-reso/" } ] },
+      { t: "Proposed Meeting", d: "Usulan agenda rapat", href: "/meeting-monitoring/proposed-meeting/" },
+      { t: "Establish & Monitoring Resolution", d: "Tetapkan dan pantau progres resolusi BOD", href: "/meeting-monitoring/monitoring-board-reso/" } ] },
     { label: "Activity", id: "activity", cardTitle: "Akses cepat", items: [
       { t: "Landing Page", d: "Ringkasan kegiatan", href: "/activity/" },
       { t: "Event Agenda", d: "Agenda kegiatan berjalan", href: "/activity/event-agenda/" },
