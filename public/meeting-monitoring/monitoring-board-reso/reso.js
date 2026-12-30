@@ -18,6 +18,13 @@
   ];
 
 
+  // PATCH dengan return=representation: RLS yang menolak menghasilkan 0 baris tanpa error, jadi periksa sendiri.
+  async function patchRow(id, body) {
+    const out = await rest(`resolutions?id=eq.${encodeURIComponent(id)}`, { method: "PATCH", body, prefer: "return=representation" });
+    if (!out || !out.length) throw new Error("Perubahan tidak tersimpan: tidak ada baris yang diubah (periksa peran Anda atau data sudah dihapus).");
+    return out[0];
+  }
+
   const status = (p) => (p >= 100 ? "100" : p > 0 ? "progress" : "0");
   const fmt = (d) => (d ? esc(d) : "To be announced");
   const initials = (n) => esc((n || "").trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase() || "—");
@@ -94,7 +101,7 @@
         canWrite = !!profile && ["admin", "corsec"].includes(profile.role);
         units = us;
         rows = res.map((r) => ({ ...r, assignees: (r.resolution_assignees || []).map((a) => ({ unit_id: a.unit_id, name: a.units?.name || "", raci: a.raci })) }));
-        if (!rows.length) { demo = true; rows = DEMO; if (!units.length) units = DEMO_UNITS; notice("Belum ada resolusi di database. Yang tampil data ilustrasi; perubahan tidak disimpan."); }
+        if (!rows.length) { demo = true; rows = DEMO; if (!units.length) units = DEMO_UNITS; notice("Belum ada resolusi di database. Yang tampil data ilustrasi di layar saja; Assign To dan Update tidak disimpan ke database dan hilang saat halaman dimuat ulang.", true); }
         else if (!canWrite) notice("Peran Anda hanya dapat melihat data.");
       } catch (e) {
         if (e.code === "NO_SESSION") { demo = true; rows = DEMO; units = DEMO_UNITS; notice('Sesi berakhir. <a href="/">Masuk kembali</a>.', true); }
@@ -133,7 +140,7 @@
     const patch = { progress: p, due_date: $("u-due").value || null, next_action: $("u-next").value.trim() || null, note: $("u-note").value.trim() || null, status: p >= 100 ? "Done" : p > 0 ? "In Progress" : "No Action" };
     $("u-save").disabled = true; err.hidden = true;
     try {
-      if (!demo) await rest(`resolutions?id=eq.${encodeURIComponent(r.id)}`, { method: "PATCH", body: patch, prefer: "return=minimal" });
+      if (!demo) await patchRow(r.id, patch);
       Object.assign(r, patch);
       await addLog(r, "progress_update", { progress: p, due_date: patch.due_date, next_action: patch.next_action, note: patch.note });
       $("d-update").close(); draw();
@@ -165,9 +172,9 @@
     try {
       const patch = { priority: $("a-prio").value, assign_message: $("a-msg").value.trim() || null };
       if (!demo) {
+        await patchRow(r.id, patch); // gagal di sini = RLS menolak; assignee lama belum disentuh
         await rest(`resolution_assignees?resolution_id=eq.${encodeURIComponent(r.id)}`, { method: "DELETE" });
         if (draft.length) await rest("resolution_assignees", { method: "POST", body: draft.map((a) => ({ resolution_id: r.id, unit_id: a.unit_id, raci: a.raci })), prefer: "return=minimal" });
-        await rest(`resolutions?id=eq.${encodeURIComponent(r.id)}`, { method: "PATCH", body: patch, prefer: "return=minimal" });
       }
       Object.assign(r, patch, { assignees: [...draft] });
       await addLog(r, "assign", { assignees: draft.map((a) => `${a.name} (${a.raci})`), priority: patch.priority });
