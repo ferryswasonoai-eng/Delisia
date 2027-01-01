@@ -1,0 +1,50 @@
+/* Mockup referensi pola Diligent Boards, gaya Delisia/Telkomsel. Data ilustrasi. */
+.mk-badge{display:inline-block;font-size:11px;font-weight:700;color:#9a5b0b;background:#ffefd8;border-radius:999px;padding:3px 10px;margin-left:8px;vertical-align:middle}
+.mk-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:22px}
+.mk-head h1{margin:0}
+.sec-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:26px 0 12px}
+.sec-h h2{margin:0;font-size:15px;font-weight:600;display:flex;align-items:center;gap:10px}
+.sec-h button{all:unset;cursor:pointer;color:#6b7080;font-size:12.5px;font-weight:600}
+.sec-h button:hover{color:#ec0022}
+.count{font-size:11px;font-weight:700;color:#fff;background:#ec0022;border-radius:999px;min-width:22px;text-align:center;padding:2px 8px}
+.todo{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.tcard{position:relative;display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid #efeff2;border-left:4px solid #ec0022;border-radius:14px;padding:16px 18px;text-decoration:none;color:#20232b}
+.tcard.blue{border-left-color:#1565c0}.tcard.amber{border-left-color:#b7791e}
+.tcard .kind{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#6b7080}
+.tcard b{font-size:15px;font-weight:700;line-height:1.35}
+.tcard .meta{font-size:12.5px;color:#6b7080}
+.tcard .foot{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+.tcard:hover{border-color:#ec0022;box-shadow:0 10px 22px -14px #20232b66}
+.tcard .btn{height:32px;font-size:12.5px;display:inline-flex;align-items:center;text-decoration:none}
+.agenda{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.panel h3{display:flex;justify-content:space-between}
+.ev{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid #efeff2}
+.ev:last-child{border:0}
+.ev .d{flex:none;width:52px;text-align:center;border-radius:12px;background:#fdedee;color:#b4141b;padding:6px 0}
+.ev .d b{display:block;font-size:20px;font-weight:800;line-height:1.1}.ev .d span{font-size:11px;font-weight:700;text-transform:uppercase}
+.ev strong{display:block;font-size:14px}.ev small{color:#6b7080;font-size:12.5px}
+.ann{background:linear-gradient(135deg,#ff1d4a,#b4001c);color:#fff;border-radius:14px;padding:20px}
+.ann b{font-size:17px;display:block;margin-bottom:6px}.ann span{font-size:13px;opacity:.92}
+/* daftar materi */
+.seg{display:inline-flex;border:1px solid #cfd2d8;border-radius:999px;background:#fff;overflow:hidden}
+.seg button{all:unset;cursor:pointer;padding:7px 16px;font-size:12.5px;font-weight:700;color:#54596e}
+.seg button[aria-pressed=true]{background:#ec0022;color:#fff}
+.cm{margin-bottom:14px;background:#fff;border:1px solid #efeff2;border-radius:14px;overflow:hidden}
+.cm>button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;align-items:center;gap:12px;padding:16px 20px}
+.cm>button b{font-size:15px;font-weight:700}.cm>button small{color:#6b7080;font-size:12.5px;flex:1}
+.cm .chev{width:8px;height:8px;border:solid #20232b;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s}
+.cm.open .chev{transform:rotate(45deg)}
+.cm .body{display:none;padding:0 20px 20px;border-top:1px solid #efeff2}
+.cm.open .body{display:block}
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;padding-top:16px}
+.book{display:flex;flex-direction:column;gap:6px;border:1px solid #efeff2;border-radius:14px;padding:16px;background:#fbfafd}
+.book .cover{height:78px;border-radius:10px;background:linear-gradient(135deg,#1e66c9,#0d3a85);color:#fff;display:flex;align-items:end;padding:10px 12px;font-weight:800;font-size:15px}
+.book:nth-child(even) .cover{background:linear-gradient(135deg,#ff1d4a,#b4001c)}
+.book b{font-size:14px}.book .meta{font-size:12.5px;color:#6b7080}
+.book .acts{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.book .acts a{font-size:12px;font-weight:700;color:#ec0022;text-decoration:none}
+.list .books{display:block}
+.list .book{flex-direction:row;align-items:center;gap:14px;border-radius:0;border:0;border-bottom:1px solid #efeff2;background:#fff;padding:12px 0}
+.list .book .cover{display:none}.list .book>div{flex:1}
+.list .book .acts{margin:0}
+@media(max-width:860px){.agenda{grid-template-columns:1fr}.list .book{flex-wrap:wrap}}

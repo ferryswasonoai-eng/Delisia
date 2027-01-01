@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup Materi Rapat · Delisia</title>
+<link rel="stylesheet" href="/nav.css"><link rel="stylesheet" href="/ui.css"><link rel="stylesheet" href="/page.css"><link rel="stylesheet" href="/mockup/mockup.css"></head>
+<body>
+<header class="topbar" data-topbar></header>
+<main class="page" id="root">
+<p class="crumb"><a href="/mockup/home.html">Home</a> / Materi rapat · Mockup</p>
+<div class="mk-head"><div><h1>Materi rapat<span class="mk-badge">Data ilustrasi</span></h1>
+<p class="lead" style="margin:6px 0 0">Materi dikelompokkan per komite. Buka satu komite untuk melihat isinya.</p></div>
+<div class="toolbar" style="margin:0">
+ <div class="field"><label for="s">Urutkan</label><select id="s"><option>Tanggal rapat terbaru</option><option>Nama A–Z</option></select></div>
+ <div class="seg" role="group" aria-label="Tampilan"><button id="vt" aria-pressed="true">Tile</button><button id="vl" aria-pressed="false">Baris</button></div>
+ <a class="btn btn-primary" style="display:inline-flex;align-items:center;text-decoration:none" href="#">Buat materi</a></div></div>
+
+<section class="cm open"><button aria-expanded="true"><span class="chev"></span><b>Komite A (Contoh)</b><small>3 materi · 1 menunggu persetujuan</small></button>
+ <div class="body"><div class="books">
+  <div class="book"><div class="cover">Triwulan 1</div><div><b>Materi Rapat Komite A · Triwulan 1</b><div class="meta">Rapat 14 Jan 2027 · 42 dokumen</div></div><span class="pill red" style="align-self:flex-start">Menunggu persetujuan</span><div class="acts"><a href="#">Buka materi</a><a href="#">Agenda</a><a href="#">Detail rapat</a></div></div>
+  <div class="book"><div class="cover">Triwulan 4</div><div><b>Materi Rapat Komite A · Triwulan 4</b><div class="meta">Rapat 10 Okt 2026 · 38 dokumen</div></div><span class="pill on" style="align-self:flex-start">Disetujui</span><div class="acts"><a href="#">Buka materi</a><a href="#">Agenda</a><a href="#">Detail rapat</a></div></div>
+  <div class="book"><div class="cover">Khusus</div><div><b>Materi Rapat Khusus Contoh</b><div class="meta">Rapat 02 Sep 2026 · 15 dokumen</div></div><span class="pill on" style="align-self:flex-start">Disetujui</span><div class="acts"><a href="#">Buka materi</a><a href="#">Agenda</a></div></div>
+ </div></div></section>
+
+<section class="cm"><button aria-expanded="false"><span class="chev"></span><b>Komite B (Contoh)</b><small>2 materi · draf</small></button>
+ <div class="body"><div class="books">
+  <div class="book"><div class="cover">Triwulan 1</div><div><b>Materi Rapat Komite B · Triwulan 1</b><div class="meta">Rapat 21 Jan 2027 · 20 dokumen</div></div><span class="pill">Draft</span><div class="acts"><a href="#">Buka materi</a><a href="#">Agenda</a></div></div>
+  <div class="book"><div class="cover">Triwulan 4</div><div><b>Materi Rapat Komite B · Triwulan 4</b><div class="meta">Rapat 18 Okt 2026 · 27 dokumen</div></div><span class="pill on">Disetujui</span><div class="acts"><a href="#">Buka materi</a><a href="#">Agenda</a></div></div>
+ </div></div></section>
+
+<section class="cm"><button aria-expanded="false"><span class="chev"></span><b>Rapat Gabungan (Contoh)</b><small>1 materi</small></button>
+ <div class="body"><div class="books"><div class="book"><div class="cover">Gabungan</div><div><b>Materi Rapat Gabungan Tahunan</b><div class="meta">Rapat 02 Feb 2027 · 55 dokumen</div></div><span class="pill amber">Dalam review</span><div class="acts"><a href="#">Buka materi</a></div></div></div></div></section>
+</main>
+<script src="/nav.js"></script>
+<script>
+document.querySelectorAll(".cm>button").forEach(b=>b.onclick=()=>{const c=b.parentElement,o=!c.classList.contains("open");document.querySelectorAll(".cm").forEach(x=>{x.classList.remove("open");x.firstElementChild.setAttribute("aria-expanded","false")});if(o){c.classList.add("open");b.setAttribute("aria-expanded","true")}});
+const r=document.getElementById("root"),t=vt,l=vl;t.onclick=()=>{r.classList.remove("list");t.setAttribute("aria-pressed","true");l.setAttribute("aria-pressed","false")};l.onclick=()=>{r.classList.add("list");l.setAttribute("aria-pressed","true");t.setAttribute("aria-pressed","false")};
+</script>
+</body></html>
