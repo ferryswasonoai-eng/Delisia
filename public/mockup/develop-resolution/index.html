@@ -159,6 +159,23 @@ h1{margin:0;font-size:24px;font-weight:700}
 .cdec{margin:8px 0 0 6px;padding:10px 12px;border-left:2px solid #f3b9c1;background:#fafafc;border-radius:0 10px 10px 0;font-size:13px}
 .cdec .r{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;font-size:11.5px;color:var(--mute)}
 @media(max-width:900px){.tw{display:none}.cl{display:grid}}
+
+.oh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.dd{position:relative}.chev2{width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px)}
+.menu{position:absolute;right:0;top:44px;min-width:180px;background:#fff;border:1px solid var(--soft);border-radius:12px;box-shadow:0 10px 24px #0002;padding:6px;z-index:10}
+.menu button{all:unset;display:block;box-sizing:border-box;width:100%;padding:10px 12px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:500}.menu button:hover{background:var(--tint);color:var(--red)}
+.ow{overflow:hidden}.t3{width:100%;table-layout:fixed;border-collapse:collapse;font-size:12.5px}
+.t3 th{background:#f7f7fa;color:var(--mute);text-align:left;text-transform:uppercase;letter-spacing:.04em;font-size:10.5px;font-weight:700;padding:12px 10px;border-bottom:1px solid var(--soft)}
+.t3 td{padding:12px 10px;border-bottom:1px solid var(--soft);vertical-align:top;overflow-wrap:anywhere}
+.t3 tbody tr:hover{background:#fbfafd}
+.dc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.open .dc{display:block}
+.more{all:unset;cursor:pointer;color:var(--red);font-weight:600;font-size:11.5px;margin-top:4px;display:inline-block}.more:hover{text-decoration:underline}
+.cat{display:inline-block;margin-top:4px;font-size:10.5px;font-weight:600;color:var(--mute);background:#f2f2f5;border-radius:999px;padding:1px 8px}
+.st{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700}.st::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.st.APPROVED{background:#e1f3e5;color:#1e8e3e}.st.REJECTED{background:#fdedee;color:#b4141b}.st.PENDING{background:#ffefd8;color:#9a5b0b}
+.lb{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px;border:1px solid var(--line);border-radius:999px;font-size:11.5px;font-weight:600;margin:0 4px 4px 0}.lb:hover{border-color:var(--red);color:var(--red)}
+.cg .meta .st{margin-left:6px}
+@media(max-width:900px){.ow{display:none}}
 /* Mobile */
 @media(max-width:900px){
   .layout{grid-template-columns:1fr}
@@ -249,6 +266,26 @@ h1{margin:0;font-size:24px;font-weight:700}
     <div class="pg"><label>Tampilkan <select class="sel" id="ps" style="width:74px;height:34px"><option>5</option><option>10</option><option>20</option></select></label><span id="pi" class="muted"></span><div class="pn" id="pn"></div></div>
   </section>
   </div>
+  <div id="v3" hidden>
+  <section class="card">
+    <div class="oh"><div><h2>Output resolusi</h2><p class="hint" style="margin:0">Hasil risalah beserta status persetujuan.</p></div>
+      <div class="dd"><button class="btn o" id="ddb" type="button" aria-haspopup="menu" aria-expanded="false">Download Document <span class="chev2"></span></button>
+        <div class="menu" id="ddm" role="menu" hidden><button role="menuitem">PDF (.pdf)</button><button role="menuitem">Word (.docx)</button></div></div></div>
+    <div class="g12" style="margin-top:16px">
+      <div class="f c4"><label for="os">Agenda, Discussion, Decision</label><input class="in" id="os" type="search" placeholder="Cari kata kunci"></div>
+      <div class="f c3"><label for="od">Date</label><div class="date"><input class="in dm" id="od" inputmode="numeric" placeholder="dd/mm/yyyy" maxlength="10"><button type="button" aria-label="Pilih tanggal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button></div></div>
+      <div class="f c3"><label for="op">PIC</label><select class="sel" id="op"><option value="">Semua PIC</option></select></div>
+      <div class="f c2" style="justify-content:end"><button class="btn p" id="og" type="button" style="width:100%">Cari</button></div>
+    </div>
+  </section>
+  <section class="card" style="padding:0;overflow:hidden" aria-label="Hasil output">
+    <div class="ow"><table class="t3"><colgroup><col style="width:9%"><col style="width:13%"><col style="width:13%"><col style="width:13%"><col><col style="width:10%"><col style="width:11%"><col style="width:13%"></colgroup>
+      <thead><tr><th>Date</th><th>Nomor</th><th>Agenda</th><th>Discussion</th><th>Decision</th><th>PIC</th><th>Status</th><th>History / Approval</th></tr></thead><tbody id="tb3"></tbody></table></div>
+    <div id="c3" class="cl"></div>
+    <div id="e3" class="emp" hidden><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#ec0022" stroke-width="1.3"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><b>Tidak ada data</b><span>Ubah kata kunci, tanggal, atau PIC, lalu cari lagi.</span></div>
+    <div class="pg"><label>Tampilkan <select class="sel" id="ps3" style="width:74px;height:34px"><option>5</option><option>10</option><option>20</option></select></label><span id="pi3" class="muted"></span><div class="pn" id="pn3"></div></div>
+  </section>
+  </div>
 </div></main>
 </div>
 <div class="bar"><div class="bar-in"><span class="note" id="sum">Draf tersimpan otomatis · data ilustrasi</span>
@@ -319,10 +356,36 @@ function render(){const all=rows(),n=+$('#ps').value,pages=Math.max(1,Math.ceil(
  document.querySelectorAll('[data-edit]').forEach(e=>e.onclick=()=>step(1))}
 $('#pn').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){pg=+b.dataset.p;render()}};
 $('#ps').onchange=()=>{pg=1;render()};$('#go').onclick=()=>{pg=1;render()};sel.onchange=()=>{pg=1;render()};
-function step(n){if(n===3)return;$('#v1').hidden=n!==1;$('#v2').hidden=n!==2;
+
+const O=[
+['14/12/2026','24/CS.01/CS-01/XII/2026','General','BoD Agenda & Activities Update','Pembaruan agenda dan kegiatan BoD kepada Dewan','Dewan menyarankan Direktur Human Capital Management Telkom Group diundang pada rapat Remunerasi berikutnya. SVP Corporate Secretary menindaklanjuti partisipasi tersebut dan melaporkan hasilnya pada rapat berikutnya.','SVP Corporate Secretary','REJECTED'],
+['14/12/2026','24/CS.01/CS-01/XII/2026','General','BoD Agenda & Activities Update','Pembaruan agenda dan kegiatan BoD kepada Dewan','SVP Corporate Secretary memaparkan agenda rapat. Dewan menyetujui jadwal.','SVP Corporate Secretary','APPROVED'],
+['10/12/2026','23/CS.01/CS-01/XII/2026','Strategic','Rencana Kerja Divisi 2027','Prioritas program digitalisasi','Memprioritaskan tiga program digitalisasi utama dan menyusun peta jalan kebutuhan sumber daya.','VP Digital (ilustrasi)','PENDING'],
+['05/01/2027','02/CS.01/CS-01/I/2027','General','Review Anggaran 2027','Usulan penyesuaian anggaran operasional','Meminta revisi proposal anggaran sebelum sidang berikutnya.','VP Finance (ilustrasi)','PENDING'],
+['02/01/2027','01/CS.01/CS-01/I/2027','General','Evaluasi Kinerja Kuartal IV','Capaian kinerja Q4 di atas target','Menyetujui laporan kinerja Q4 sebagai bahan RUPS.','VP Strategy (ilustrasi)','APPROVED'],
+['02/01/2027','01/CS.01/CS-01/I/2027','General','Evaluasi Kinerja Kuartal IV','Risiko keterlambatan proyek infrastruktur','Menetapkan pemantauan mingguan proyek kritikal.','VP Network (ilustrasi)','APPROVED'],
+['12/01/2027','03/CS.01/CS-01/I/2027','Strategic','Rencana Kerja Divisi 2027','Kebutuhan sumber daya','Melaporkan progres program pada rapat bulanan.','VP Digital (ilustrasi)','REJECTED']];
+const T=$('#tb3'),C3=$('#c3');let pg3=1;
+[...new Set(O.map(r=>r[6]))].forEach(p=>$('#op').insertAdjacentHTML('beforeend',`<option>${esc(p)}</option>`));
+const HB='<button class="lb" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 109-9M3 4v5h5M12 7v5l3 2"/></svg>History</button><button class="lb" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg>Approval</button>';
+function render3(){const q=$('#os').value.toLowerCase(),d=$('#od').value,p=$('#op').value,n=+$('#ps3').value;
+ const all=O.filter(r=>(!q||[r[3],r[4],r[5]].join(' ').toLowerCase().includes(q))&&(!d||r[0]===d)&&(!p||r[6]===p));
+ const pages=Math.max(1,Math.ceil(all.length/n));pg3=Math.min(pg3,pages);const sl=all.slice((pg3-1)*n,pg3*n);
+ $('#e3').hidden=all.length>0;document.querySelector('.ow').style.display=all.length?'':'none';
+ T.innerHTML=sl.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><b style="font-weight:600">${esc(r[3])}</b><br><span class="cat">${r[2]}</span></td><td>${esc(r[4])}</td><td><div class="dc">${esc(r[5])}</div>${r[5].length>110?'<button class="more" type="button">Selengkapnya</button>':''}</td><td>${esc(r[6])}</td><td><span class="st ${r[7]}">${r[7]}</span></td><td>${HB}</td></tr>`).join('');
+ C3.innerHTML=sl.map(r=>`<div class="cg"><h4>${esc(r[3])}</h4><div class="meta">${r[0]} · ${r[1]}<br><span class="cat">${r[2]}</span><span class="st ${r[7]}">${r[7]}</span></div><div class="cdis"><b>Discussion</b><div>${esc(r[4])}</div><div class="cdec"><div class="dc">${esc(r[5])}</div>${r[5].length>110?'<button class="more" type="button">Selengkapnya</button>':''}<div class="r"><span>PIC ${esc(r[6])}</span></div></div></div><div style="margin-top:10px">${HB}</div></div>`).join('');
+ const a1=all.length?(pg3-1)*n+1:0;$('#pi3').textContent=`${a1} sampai ${Math.min(pg3*n,all.length)} dari ${all.length} item`;
+ let b=`<button ${pg3<2?'disabled':''} data-p="${pg3-1}" aria-label="Sebelumnya">‹</button>`;for(let i=1;i<=pages;i++)b+=`<button data-p="${i}" ${i===pg3?'aria-current="page"':''}>${i}</button>`;
+ $('#pn3').innerHTML=b+`<button ${pg3>=pages?'disabled':''} data-p="${pg3+1}" aria-label="Berikutnya">›</button>`;
+ document.querySelectorAll('#v3 .more').forEach(m=>m.onclick=()=>{const o=m.closest('td,.cdec').classList.toggle('open');m.textContent=o?'Ringkas':'Selengkapnya'})}
+$('#pn3').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){pg3=+b.dataset.p;render3()}};
+$('#ps3').onchange=$('#og').onclick=()=>{pg3=1;render3()};$('#os').onkeydown=e=>{if(e.key==='Enter'){pg3=1;render3()}};
+$('#ddb').onclick=e=>{e.stopPropagation();const m=$('#ddm');m.hidden=!m.hidden;$('#ddb').setAttribute('aria-expanded',String(!m.hidden))};
+document.addEventListener('click',()=>{$('#ddm').hidden=true;$('#ddb').setAttribute('aria-expanded','false')});
+function step(n){$('#v1').hidden=n!==1;$('#v2').hidden=n!==2;$('#v3').hidden=n!==3;
  document.querySelectorAll('.steps li').forEach(l=>{const on=+l.dataset.s===n;l.classList.toggle('on',on);on?l.setAttribute('aria-current','step'):l.removeAttribute('aria-current')});
- const A=document.querySelector('.bar .act');A.innerHTML=n===1?'<button class="btn g">Cancel</button><button class="btn g">Simpan Draf</button><button class="btn p" data-go="2">Lanjut ke Review →</button>':'<button class="btn g" data-go="1">← Kembali ke Input</button><button class="btn p">Lanjut ke Output →</button>';
- $('#sum').textContent=n===1?$('#sum').textContent:'Periksa risalah sebelum diajukan (data ilustrasi)';if(n===1)renum();if(n===2)render();window.scrollTo(0,0)}
+ const A=document.querySelector('.bar .act');A.innerHTML=n===1?'<button class="btn g">Cancel</button><button class="btn g">Simpan Draf</button><button class="btn p" data-go="2">Lanjut ke Review →</button>':n===2?'<button class="btn g" data-go="1">← Kembali ke Input</button><button class="btn p" data-go="3">Lanjut ke Output →</button>':'<button class="btn g" data-go="2">← Kembali ke Review</button>';
+ $('#sum').textContent=n===1?$('#sum').textContent:n===2?'Periksa risalah sebelum diajukan (data ilustrasi)':'Hasil resolusi dan status persetujuan (data ilustrasi)';if(n===1)renum();if(n===2)render();if(n===3)render3();window.scrollTo(0,0)}
 document.querySelectorAll('.steps li[data-s]').forEach(l=>{l.onclick=()=>step(+l.dataset.s);l.onkeydown=e=>{if(e.key==='Enter')l.click()}});
 document.querySelector('.bar').onclick=e=>{const b=e.target.closest('[data-go]');if(b)step(+b.dataset.go)};
 render();
