@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Develop Resolution · Mockup · Delisia</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="/nav.css"><link rel="stylesheet" href="/ui.css"><link rel="stylesheet" href="/page.css"><link rel="stylesheet" href="landing.css"></head>
+<body data-mod="bod" data-page="review.html">
+<header class="topbar" data-topbar></header>
+<div class="subnav" data-subnav></div>
+<main class="wrap">
+<p class="crumb"><a href="bod-meeting.html">BOD Meeting</a> › Develop Resolution</p>
+<div class="page-h"><h1>Develop Resolution</h1><p>Susun risalah: diskusi dan keputusan per agenda.</p></div>
+<ol class="steps" aria-label="Langkah"><li><span class="n">1</span><div>Input<small>Isi risalah</small></div></li><li class="on" aria-current="step"><span class="n">2</span><div>Review<small>Periksa isian</small></div></li><li><span class="n">3</span><div>Output<small>Hasil resolusi</small></div></li></ol>
+<section class="card"><h2>Filter</h2><p class="hint">Cari risalah yang sudah diinput. Presenter terisi otomatis dari agenda.</p>
+<div class="g12"><div class="f c3"><label for="fd">Date</label><input class="in" id="fd" placeholder="dd/mm/yyyy" inputmode="numeric"></div>
+<div class="f c4"><label for="fa">Agenda Detail</label><select class="sel" id="fa"><option value="">Semua agenda</option></select></div>
+<div class="f c3 ro"><label for="fp">Presenter</label><input class="in" id="fp" placeholder="Otomatis dari agenda" readonly></div>
+<div class="f c12" style="grid-column:span 2;justify-content:end"><button class="btn btn-primary" id="go" type="button">Cari</button></div></div></section>
+<section class="card" style="padding:0;overflow:hidden" aria-label="Hasil">
+<div class="tw"><table class="rt"><colgroup><col class="col-d"><col class="col-a"><col><col><col class="col-due"><col class="col-pic"><col class="col-act"></colgroup>
+<thead><tr><th>Date</th><th>Agenda</th><th>Discussion</th><th>Decision</th><th>Due Date</th><th>PIC</th><th>Action</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div id="cards" class="cl"></div><div class="pager" id="pi"></div></section>
+</main>
+<script>
+const DATA=[
+{d:'02/01/2027',a:'Evaluasi Kinerja Kuartal IV',p:'Presenter A (ilustrasi)',ds:[
+ {t:'Capaian kinerja Q4 di atas target; perlu strategi menjaga momentum.',c:[['Menyetujui laporan kinerja Q4 sebagai bahan RUPS.','15/01/2027','VP A'],['Menugaskan tim menyiapkan rencana tindak lanjut.','31/01/2027','VP B']]},
+ {t:'Risiko keterlambatan proyek infrastruktur.',c:[['Menetapkan pemantauan mingguan proyek kritikal.','09/01/2027','VP C']]}]},
+{d:'05/01/2027',a:'Review Anggaran 2027',p:'Presenter B (ilustrasi)',ds:[
+ {t:'Usulan penyesuaian anggaran operasional.',c:[['Meminta revisi proposal anggaran sebelum sidang berikutnya.','20/01/2027','VP A']]}]},
+{d:'12/01/2027',a:'Rencana Kerja Divisi 2027',p:'Presenter C (ilustrasi)',ds:[
+ {t:'Prioritas program digitalisasi.',c:[['Memprioritaskan tiga program digitalisasi utama.','28/01/2027','VP B'],['Menyusun peta jalan kebutuhan sumber daya.','05/02/2027','VP C'],['Melaporkan progres pada rapat bulanan.','10/02/2027','VP A']]}]}];
+const $=s=>document.querySelector(s),sel=$('#fa');
+DATA.forEach((x,i)=>sel.insertAdjacentHTML('beforeend',`<option value="${i}">${x.a}</option>`));
+const E='<button class="ic" aria-label="Lihat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="ic" aria-label="Ubah"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button>';
+function render(){const a=sel.value,d=$('#fd').value,L=DATA.filter((x,i)=>(a===''||+a===i)&&(!d||x.d===d));$('#fp').value=a===''?'':DATA[+a].p;
+ let h='',n=0;L.forEach(x=>{const span=x.ds.reduce((s,q)=>s+q.c.length,0);let first=true;
+  x.ds.forEach(q=>q.c.forEach((c,k)=>{n++;h+=`<tr${first?' class="ag"':''}>${first?`<td class="g" rowspan="${span}">${x.d}</td><td class="g" rowspan="${span}"><b>${x.a}</b><span class="sm">${x.p}</span></td>`:''}${k===0?`<td class="g" rowspan="${q.c.length}">${q.t}</td>`:''}<td>${c[0]}</td><td>${c[1]}</td><td>${c[2]}</td><td>${E}</td></tr>`;first=false}))});
+ $('#tb').innerHTML=h||'<tr><td colspan="7" style="text-align:center;padding:40px;color:#6b7080">Tidak ada data</td></tr>';
+ $('#cards').innerHTML=L.map(x=>`<div class="cg"><h4>${x.a}</h4><div class="meta">${x.d} · ${x.p}</div>${x.ds.map(q=>`<div class="cdis"><b>Discussion</b><div>${q.t}</div>${q.c.map(c=>`<div class="cdec">${c[0]}<div class="r"><span>Due ${c[1]}</span><span>PIC ${c[2]}</span></div></div>`).join('')}</div>`).join('')}</div>`).join('');
+ $('#pi').textContent=n+' keputusan dari '+L.length+' agenda · data ilustrasi'}
+$('#go').onclick=render;sel.onchange=render;render();
+</script><script src="mock.js"></script></body></html>

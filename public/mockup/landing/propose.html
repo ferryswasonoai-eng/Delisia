@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propose Meeting Agenda · Mockup · Delisia</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="/nav.css"><link rel="stylesheet" href="/ui.css"><link rel="stylesheet" href="/page.css"><link rel="stylesheet" href="landing.css"></head>
+<body data-mod="bod" data-page="propose.html">
+<header class="topbar" data-topbar></header>
+<div class="subnav" data-subnav></div>
+<main class="wrap">
+<p class="crumb"><a href="bod-meeting.html">BOD Meeting</a> › Propose Meeting Agenda</p>
+<div class="page-h"><h1>Propose Meeting Agenda</h1><p>Ajukan agenda rapat beserta materi pendukungnya.</p></div>
+<ol class="steps" aria-label="Langkah"><li class="on" aria-current="step"><span class="n">1</span><div>Input<small>Isi data agenda</small></div></li><li><span class="n">2</span><div>Review<small>Periksa isian</small></div></li><li><span class="n">3</span><div>Output<small>Hasil pengajuan</small></div></li></ol>
+<form class="card" onsubmit="return false"><h2>Informasi agenda</h2><p class="hint">Kolom bertanda <i style="color:#ec0022;font-style:normal">*</i> wajib diisi.</p>
+<div class="g12">
+<div class="f c6"><label for="t">Agenda Title <i>*</i></label><input class="in" id="t" value="Evaluasi Kinerja Kuartal IV"></div>
+<div class="f c3 half"><label for="d">Date <i>*</i></label><input class="in" id="d" value="15/01/2027" inputmode="numeric"></div>
+<div class="f c3 half"><label for="tm">Time</label><input class="in" id="tm" value="09:00"></div>
+<div class="f c6"><span class="lbl" id="dl">Duration <i>*</i></span><div class="chips" role="group" aria-labelledby="dl" id="dur"><button type="button" class="chip" aria-pressed="false">30 mnt</button><button type="button" class="chip" aria-pressed="true">60 mnt</button><button type="button" class="chip" aria-pressed="false">90 mnt</button><button type="button" class="chip" aria-pressed="false">120 mnt</button><input class="in mini" placeholder="Lainnya" aria-label="Durasi lain dalam menit"></div></div>
+<div class="f c6"><span class="lbl">Status <i>*</i></span><div class="seg" role="radiogroup" aria-label="Status"><label><input type="radio" name="st" checked>Limited</label><label><input type="radio" name="st">Non Limited</label></div><span class="help">Limited: peserta terbatas sesuai daftar undangan.</span></div>
+<div class="f c3"><label for="p">Presenter <i>*</i></label><select class="sel" id="p"><option>Presenter A (ilustrasi)</option><option>Presenter B (ilustrasi)</option></select></div>
+<div class="f c3"><label for="o">Objective <i>*</i></label><select class="sel" id="o"><option>Untuk keputusan</option><option>Untuk diskusi</option><option>Untuk informasi</option></select></div>
+<div class="f c3"><label for="pt">Participants <i>*</i></label><select class="sel" id="pt"><option>Pilih participants</option><option>Direksi</option><option>Direksi + VP</option></select></div>
+<div class="f c3"><label for="vp">VP PIC <i>*</i></label><select class="sel" id="vp"><option>VP A (ilustrasi)</option></select></div>
+</div></form>
+<section class="card"><div class="mat-h"><h2 style="margin:0">Material</h2><span class="badge">3 berkas</span></div><p class="hint">PDF, PPTX, XLSX atau gambar. Maksimal 25 MB per berkas.</p>
+<label class="drop"><span class="ic" style="all:revert;width:44px;height:44px;border-radius:12px;background:#fdedee;color:#ec0022;display:grid;place-items:center;flex:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg></span><div><b>Tarik berkas ke sini atau <u>pilih berkas</u></b><span>Bisa pilih lebih dari satu</span></div><input type="file" multiple hidden></label>
+<ul class="files"><li><span class="ext ">PDF</span><div class="nm"><b>Paper-Evaluasi-Kinerja-Q4.pdf</b><span>2,4 MB · Selesai diunggah</span></div><button class="ic" aria-label="Hapus berkas"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></li><li><span class="ext p">PPT</span><div class="nm"><b>Presentasi-Direksi.pptx</b><span>8,1 MB · Selesai diunggah</span></div><button class="ic" aria-label="Hapus berkas"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></li><li><span class="ext x">XLS</span><div class="nm"><b>Lampiran-Data-Kinerja.xlsx</b><span>640 KB · Selesai diunggah</span></div><button class="ic" aria-label="Hapus berkas"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></li></ul></section>
+<div class="actions"><span class="note">Draf tersimpan otomatis (data ilustrasi)</span><div><button class="btn btn-g" type="button">Simpan Draf</button><button class="btn btn-primary" type="button">Lanjut ke Review →</button></div></div>
+</main>
+<script>document.querySelectorAll('#dur .chip').forEach(c=>c.onclick=()=>document.querySelectorAll('#dur .chip').forEach(x=>x.setAttribute('aria-pressed',x===c)))</script><script src="mock.js"></script></body></html>
