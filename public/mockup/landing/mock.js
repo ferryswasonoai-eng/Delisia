@@ -1,10 +1,11 @@
 // Mockup statis: menu atas + submenu (tab horizontal). Hanya untuk pratinjau, tidak dipakai halaman production.
 (() => {
   const TOP = [
-    ["Home", "index.html", "home"], ["BOD Meeting", "bod-meeting.html", "bod"], ["Activity", "activity.html", "activity"],
+    ["Home", "home.html", "home"], ["BOD Meeting", "bod-meeting.html", "bod"], ["Activity", "activity.html", "activity"],
     ["Master Data", "master-data.html", "master"], ["Access Management", "access-management.html", "access"],
     ["Expense", "#", "x1"], ["Survey", "#", "x2"], ["Repository", "#", "x3"], ["AI Agent", "#", "x4"]];
   const SUB = {
+    home: ["Home", ["Monitoring Reso", "home.html"], ["Ringkasan Unit", "#"]],
     bod: ["BOD Meeting", ["Overview", "bod-meeting.html"], ["Propose Meeting Agenda", "propose.html"], ["Develop Resolution", "review.html"]],
     activity: ["Activity", ["Overview", "activity.html"], ["Event Agenda", "#"], ["Yearly Event", "#"]],
     master: ["Master Data", ["Overview", "master-data.html"], ["Unit & PIC", "#"], ["Check Review", "#"]],
